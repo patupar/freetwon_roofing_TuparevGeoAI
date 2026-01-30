@@ -4,3 +4,30 @@ channels:
   - pytorch
 dependencies:
   - python=3.11
+
+  - numpy
+  - pandas
+  - pyarrow
+
+  - geopandas
+  - shapely
+  - pyproj
+  - fiona
+  - rasterio
+  - gdal
+  - rtree
+
+  - scikit-learn
+
+  - matplotlib
+
+  - pyyaml
+  - tqdm
+  - pillow
+  - opencv
+  - requests
+
+  - pytorch
+  - torchvision
+
+  - jupyterlab

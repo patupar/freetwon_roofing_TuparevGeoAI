@@ -1,6 +1,8 @@
 paths:
   data_root: data
   raw_uav: data/raw/uav/freetown_uav.tif
+  osm_raw_json: data/raw/osm/buildings_raw.json
+  osm_raw_gpkg: data/raw/osm/buildings_raw.gpkg
   osm_clean: data/interim/osm/buildings_clean.gpkg
   labels: data/interim/labels/labels.gpkg
   patches_index: data/interim/patches_index/patches_index.parquet
@@ -8,6 +10,12 @@ paths:
   dataset: data/processed/dataset/dataset.parquet
   checkpoints_dir: models/checkpoints
   predictions: outputs/predictions/buildings_pred.gpkg
+
+osm:
+  area_name: Freetown, Sierra Leone
+  endpoint: https://overpass-api.de/api/interpreter
+  timeout_s: 180
+  max_retries: 3
 
 params:
   patch_size_px: 256
