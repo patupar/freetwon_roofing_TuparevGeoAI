@@ -1,0 +1,16 @@
+paths:
+  data_root: data
+  raw_uav: data/raw/uav/freetown_uav.tif
+  osm_clean: data/interim/osm/buildings_clean.gpkg
+  labels: data/interim/labels/labels.gpkg
+  patches_index: data/interim/patches_index/patches_index.parquet
+  reflectance: data/processed/features/reflectance.csv
+  dataset: data/processed/dataset/dataset.parquet
+  checkpoints_dir: models/checkpoints
+  predictions: outputs/predictions/buildings_pred.gpkg
+
+params:
+  patch_size_px: 256
+  core_erode_m: 0.5
+  buffer_dilate_m: 1.0
+  ring_weight: 0.3
