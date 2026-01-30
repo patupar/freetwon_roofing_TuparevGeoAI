@@ -5,12 +5,10 @@ channels:
 dependencies:
   - python=3.11
 
-  # Core numerics / data
   - numpy
   - pandas
   - pyarrow
 
-  # Geospatial stack
   - geopandas
   - shapely
   - pyproj
@@ -19,22 +17,17 @@ dependencies:
   - gdal
   - rtree
 
-  # ML utilities
   - scikit-learn
 
-  # Plotting / reporting
   - matplotlib
 
-  # Convenience
   - pyyaml
   - tqdm
   - pillow
   - opencv
   - requests
 
-  # Deep learning
   - pytorch
   - torchvision
 
-  # Optional but handy for debugging / notebooks
   - jupyterlab
