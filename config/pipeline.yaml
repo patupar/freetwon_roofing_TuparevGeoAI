@@ -10,13 +10,18 @@ paths:
   dataset: data/processed/dataset/dataset.parquet
   checkpoints_dir: models/checkpoints
   predictions: outputs/predictions/buildings_pred.gpkg
-
+  aoi_geojson: config/aoi.geojson
 osm:
-  area_name: Freetown, Sierra Leone
-  endpoint: https://overpass-api.de/api/interpreter
+  endpoints:
+  - https://overpass-api.de/api/interpreter
+  - https://overpass.kumi.systems/api/interpreter"
   timeout_s: 180
   max_retries: 3
-
+  bbox:
+  - -13.299188849749928
+  - 8.397430461258713
+  - -13.12516130727162
+  - 8.50038613910769
 params:
   patch_size_px: 256
   core_erode_m: 0.5
