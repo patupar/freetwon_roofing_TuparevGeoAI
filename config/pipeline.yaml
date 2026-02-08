@@ -1,29 +1,141 @@
 paths:
   data_root: data
+
   raw_uav: data/raw/uav/freetown_uav.tif
+  uav_tif: data/raw/uav/freetown_uav.tif
+
+  aoi_geojson: config/aoi.geojson
+
   osm_raw_json: data/raw/osm/buildings_raw.json
   osm_raw_gpkg: data/raw/osm/buildings_raw.gpkg
   osm_clean: data/interim/osm/buildings_clean.gpkg
+  buildings_gpkg: data/interim/osm/buildings_clean.gpkg
+  buildings_layer: buildings_clean
+
   labels: data/interim/labels/labels.gpkg
-  patches_index: data/interim/patches_index/patches_index.parquet
-  reflectance: data/processed/features/reflectance.csv
-  dataset: data/processed/dataset/dataset.parquet
-  checkpoints_dir: models/checkpoints
-  predictions: outputs/predictions/buildings_pred.gpkg
-  aoi_geojson: config/aoi.geojson
+
+  labels_aoc_gpkg: data/interim/labels/roof_labels_train_AOC.gpkg
+  labels_aoc_layer: labels_AOC
+  labels_grandcru_gpkg: data/interim/labels/roof_labels_train_GrandCru.gpkg
+  labels_grandcru_layer: labels_GrandCru
+
+  active_manifest: data/derived/patches/manifest_splits_AOC_trainval_GrandCru_test.csv
+  manifest_splits: data/derived/patches/manifest_splits_AOC_trainval_GrandCru_test.csv  # alias
+
+  patch_images_dir: data/derived/patches/images
+  patch_masks_dir: data/derived/patches/masks
+
+  runs_dir: model/runs
+
+  outputs_dir: outputs
+  predictions_gpkg: outputs/predictions/buildings_pred.gpkg
+
+
 osm:
   endpoints:
-  - https://overpass-api.de/api/interpreter
-  - https://overpass.kumi.systems/api/interpreter"
+    - https://overpass-api.de/api/interpreter
+    - https://overpass.kumi.systems/api/interpreter
   timeout_s: 180
   max_retries: 3
-  bbox:
-  - -13.299188849749928
-  - 8.397430461258713
-  - -13.12516130727162
-  - 8.50038613910769
+  bbox: [-13.299188849749928, 8.397430461258713, -13.12516130727162, 8.50038613910769]
+
+
+model:
+  model_dir: model/runs/run_004_AOC
+  checkpoint_path: model/runs/run_004_AOC/checkpoints/best.pt
+  class_mapping_json: model/runs/run_004_AOC/class_mapping.json
+
+  use_mask: true
+
+
+train:
+  architecture: effnet_b0
+  dataset_tag: AOC
+
+  device: cpu
+
+  use_mask: true
+  drop_classes: ["thatch"]
+  min_core_cov: 0.05
+
+  img_size: 224
+  batch_size: 16
+  epochs: 25
+  freeze_epochs: 3
+
+  lr: 3.0e-4
+  weight_decay: 5.0e-4
+
+  class_weights:
+    enabled: true
+    mode: inv_sqrt
+    normalize: true
+    clamp_min: 0.25
+    clamp_max: 4.0
+
+  seed: 42
+  num_workers: 0
+
+  monitor:
+    metric: val_macro_f1
+    mode: max
+    save_best: true
+    save_last: true
+
+  early_stopping:
+    enabled: true
+    monitor: val_macro_f1
+    mode: max
+    patience: 8
+    min_delta: 0.001
+
+  run_name: null
+  reuse_run: false
+
+
+logging:
+  project_name: "Freetown Roofer"
+  log_interval: 10
+  csv_name: "train_log.csv"
+
+  tensorboard:
+    enabled: true
+    subdir: "tb"
+
+  save_plots: true
+  plot_format: "pdf"
+
+
+inference:
+  img_size: 224
+
+  patch_small: 256
+  patch_med: 320
+  patch_large: 448
+  area_small_m2: 30
+  area_large_m2: 100
+
+  core_erode_m: 0.5
+  ring_dilate_m: 1.0     # keep aligned with params.buffer_dilate_m
+  ring_weight: 0.3
+
+  conf_threshold: 0.70
+  margin_threshold: 0.20
+  entropy_threshold: 0.65
+
+
+aoi:
+  bbox: [-13.299188849749928, 8.397430461258713, -13.12516130727162, 8.50038613910769]
+
+
+outputs:
+  predictions_dir: outputs/predictions
+  figures_dir: outputs/figures
+  tables_dir: outputs/tables
+
+
 params:
   patch_size_px: 256
   core_erode_m: 0.5
-  buffer_dilate_m: 1.0
+  buffer_dilate_m: 1.0   #
   ring_weight: 0.3

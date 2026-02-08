@@ -1,7 +1,7 @@
 name: freetownroofer
 channels:
-  - conda-forge
   - pytorch
+  - conda-forge
 dependencies:
   - python=3.11
 
@@ -20,14 +20,17 @@ dependencies:
   - scikit-learn
 
   - matplotlib
+  - seaborn
 
   - pyyaml
   - tqdm
   - pillow
-  - opencv
   - requests
+
+  - opencv
 
   - pytorch
   - torchvision
+  - tensorboard
 
   - jupyterlab
